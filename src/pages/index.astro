@@ -1,0 +1,185 @@
+---
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+	<div class="bg-[#F0F2F1] 2xl:pt-0 lg:pt-10 pt-10 h-screen w-full flex flex-col  items-center text-center leading-tight justify-center gap-5 py-[3%]">
+		<h1 id="text1" class="text-[57px] md:text-[100px] lg:text-[130px] xl:text-[170px]  leading-[0.8] font-bold opacity-0">LEGAL <br/> <span>PEACE <span class="font-serif font-extralight">of</span></span> <br/> MIND</h1>
+	<p id="text2" class="md:text-[18px] opacity-0">
+for Your immigration process <br/> in Costa Rica</p>
+
+<div id="text3" class="px-4 opacity-0 rounded-full w-max border-black mt-14 bg-[#FAA61A] border py-3 flex gap-5 items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none">
+							<path d="M14.6867 17.7938C13.9631 17.7938 12.9467 17.5321 11.4245 16.6817C9.57361 15.6437 8.14195 14.6855 6.30103 12.8494C4.52609 11.0755 3.66235 9.92709 2.45348 7.72733C1.08781 5.2436 1.32061 3.94169 1.58084 3.38526C1.89075 2.72022 2.3482 2.32245 2.93948 1.92765C3.27532 1.70761 3.63072 1.51899 4.00118 1.36418C4.03825 1.34824 4.07272 1.33304 4.10349 1.31932C4.28699 1.23666 4.56502 1.11173 4.91719 1.24518C5.15222 1.33341 5.36203 1.51394 5.69048 1.83831C6.36405 2.50261 7.28451 3.9821 7.62407 4.70868C7.85206 5.19838 8.00293 5.52163 8.00331 5.88418C8.00331 6.30864 7.78978 6.63597 7.53066 6.98925C7.48209 7.05561 7.4339 7.119 7.38719 7.18054C7.10509 7.55124 7.04318 7.65838 7.08396 7.84966C7.16663 8.23408 7.78311 9.37845 8.79624 10.3894C9.80938 11.4003 10.9208 11.9778 11.3067 12.0601C11.5061 12.1028 11.6155 12.0383 11.998 11.7461C12.0529 11.7042 12.1092 11.6609 12.1682 11.6175C12.5633 11.3235 12.8755 11.1156 13.2899 11.1156H13.2922C13.6528 11.1156 13.9616 11.272 14.4732 11.53C15.1405 11.8666 16.6645 12.7752 17.3328 13.4495C17.6579 13.7772 17.8392 13.9863 17.9278 14.221C18.0613 14.5742 17.9356 14.8512 17.8537 15.0365C17.84 15.0673 17.8248 15.101 17.8088 15.1385C17.6528 15.5083 17.463 15.8629 17.242 16.1979C16.848 16.7874 16.4487 17.2437 15.7822 17.554C15.4399 17.7159 15.0653 17.7979 14.6867 17.7938Z" fill="black"></path>
+						</svg>
+                <p class="text-[12px] font-medium">Get Your Legal Consultation Now</p>
+            </div>
+
+			<div id="menuRes" class="rounded-full  mt-20 sm:hidden border border-black bg-[#FAA61A] px-4 py-4 flex items-center">
+				<svg  class="h-6 rotate-90 " xmlns="http://www.w3.org/2000/svg" width="20" height="27" viewBox="0 0 20 27" fill="none">
+			<rect class="middle-line b-line" x="9" width="2" height="27" fill="white" style="color: black; fill: rgb(0, 0, 0);"></rect>
+			<rect class="left-line b-line" width="2" height="27" fill="white" style="color: black; fill: rgb(0, 0, 0);"></rect>
+			<rect class="right-line b-line" x="18" width="2" height="27" fill="white" style="color: black; fill: rgb(0, 0, 0);"></rect>
+		</svg>
+			</div>
+	</div>
+
+	<div id="bgIntro" class="absolute z-20 h-screen w-full flex-col bg-[#F0F2F1] top-0 flex items-center justify-center">
+		<h1 id="hero-text"class=" mt-10 text-[30px] md:text-[40px] lg:text-[50px] xl:text-[80px]  leading-[0.8] font-bold">Simpler. <span class="w-5"></span> Safer. <span class="w-5"></span> Happier.</h1>
+	</div>
+	
+</Layout>
+
+
+<script >
+	//@ts-nocheck
+  import gsap from "gsap";
+
+const el = document.getElementById("hero-text");
+if (el) {
+  const text = el.textContent ?? "";
+  el.textContent = ""; // limpiar
+
+  const slots = [];
+  let wordIndex = 0;
+
+  for (const ch of text) {
+    const slot = document.createElement("span");
+    slot.className = "letter-slot";
+
+    const char = document.createElement("span");
+    char.className = "letter-char";
+    char.textContent = ch === " " ? "\u00A0" : ch;
+
+    // marcar cada letra con un data-word
+    if (ch === " ") {
+      wordIndex++;
+    }
+    char.dataset.word = wordIndex;
+
+    slot.appendChild(char);
+    el.appendChild(slot);
+    slots.push(char);
+  }
+
+  // timeline para controlar el delay entre palabras
+  const tl = gsap.timeline();
+  const groups = [...new Set(slots.map((c) => c.dataset.word))];
+
+  groups.forEach((group, i) => {
+    tl.fromTo(
+      slots.filter((c) => c.dataset.word === group),
+      { yPercent: 110, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: "power2.out",
+        stagger: 0.06,
+      },
+      i === 0 ? 0 : `>-0.26` // 👈 delay entre palabras
+    );
+  });
+  // — Pausa breve y caída simultánea de TODAS las letras —
+tl.add("drop", "+=0.2"); // ⬅ ajustá la pausa final (0.0–0.3)
+tl.to(
+  slots,                        // todas las letras ya creadas
+  { yPercent: 110, opacity: 0, duration: 0.45, ease: "power2.in" },
+  "drop"
+)
+.to("#bgIntro", {opacity: 0, display: "none"})
+.add(animateText1, ">")
+.to("#text2", {opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.6})
+.fromTo("#text3",{opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, transformOrigin:"center center", duration: 1, ease: "power2.out"}, "<")
+.fromTo(["#headerLado"],{x:-50, opacity:0}, {x:0, opacity:1, duration: 1, ease: "power2.out"}, "<")
+.fromTo("#headerArriba",{y:-50, opacity:0}, {y:0, opacity:1, duration: 1, ease: "power2.out"}, "<")
+.fromTo("#menuRes",{y:50, opacity:0}, {y:0, opacity:1, duration: 1, ease: "power2.out"}, "<")
+
+
+
+}
+
+function animateText1() {
+  const root = document.getElementById("text1");
+  if (!root || root.dataset.pwAnimated) return;
+  root.dataset.pwAnimated = "1"; // evita re-ejecutar
+  gsap.set(root, { opacity: 1 }); // o autoAlpha: 1
+
+  const blocks = [];
+
+  // Recorre hijos directos: TEXT("LEGAL"), <span>PEACE of</span>, TEXT("MIND"), y <br>
+  Array.from(root.childNodes).forEach((node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const txt = (node.textContent || "").trim();
+      if (!txt) return; // ignora vacíos
+      // Reemplazamos SOLO ese text node por un <span> contenedor (misma palabra)
+      const word = document.createElement("span");
+      word.textContent = txt; // "LEGAL" o "MIND"
+      node.parentNode.replaceChild(word, node);
+      blocks.push(word);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      if (node.tagName === "BR") {
+        // líneas: las dejamos donde están y no se animan
+        return;
+      }
+      // Este es el <span> que ya contiene “PEACE <span>of</span>”
+      blocks.push(node);
+    }
+  });
+
+  // Envolvemos cada bloque en slot (recorte) + inner (se mueve), sin tocar el contenido
+  const animated = [];
+  blocks.forEach((block) => {
+    // si ya está envuelto, salteamos
+    if (block.parentElement?.classList.contains("letter-slot")) {
+      animated.push(block.firstElementChild || block);
+      return;
+    }
+
+    const slot = document.createElement("span");
+    slot.className = "letter-slot"; // overflow:hidden
+
+    const inner = document.createElement("span");
+    inner.className = "letter-char"; // se anima con yPercent
+
+    // reemplazamos block por slot, y metemos block dentro de inner
+    block.parentElement.replaceChild(slot, block);
+    slot.appendChild(inner);
+    inner.appendChild(block); // preserva cualquier HTML interno (ej: <span class="font-serif">of</span>)
+
+    animated.push(inner);
+  });
+
+  // Estado inicial y animación por PALABRA (no letras)
+  gsap.set(animated, { yPercent: 110, opacity: 0 });
+  gsap.to(animated, {
+    yPercent: 0,
+    opacity: 1,
+    duration: 0.5,
+    ease: "power2.out",
+    stagger: 0.3, // LEGAL → "PEACE of" → MIND
+  });
+
+}
+
+
+</script>
+
+<style is:inline>
+  /* contenedor-ranura por letra: recorta lo que cae por debajo */
+  .letter-slot {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: 1;
+  }
+  /* la letra que se mueve desde abajo */
+  .letter-char {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+</style>
